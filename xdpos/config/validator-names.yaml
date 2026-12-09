@@ -1,0 +1,9 @@
+# XDPoS masternodes of PQ devnet chain 20200, by validator index.
+# Indices are assigned by xdpos-beacon in order of first appearance and are
+# listed (with addresses) at http://<adapter>/xdpos/registry.
+0: "n1 · XDC (PQ) 0x1a7f"
+1: "n2 · XDC (PQ) 0x29cc"
+2: "n3 · XDC (PQ) 0x303e"
+3: "n4 · XDC (PQ) 0x418a"
+4: "n5 · oldxdc (PQ) 0x942d"
+5: "n6 · geth (PQ) 0x8535"

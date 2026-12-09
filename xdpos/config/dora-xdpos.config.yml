@@ -1,0 +1,56 @@
+# dora config for an XDPoS (PQ) devnet behind the xdpos-beacon adapter.
+#   xdpos-beacon --rpc http://127.0.0.1:38102 --listen 127.0.0.1:5052
+#   dora-explorer --config xdpos/config/dora-xdpos.config.yml
+
+logging:
+  outputLevel: "info"
+
+chain:
+  displayName: "XDPoS PQ devnet (chain 20200)"
+
+server:
+  host: "0.0.0.0"
+  port: "8090"
+
+frontend:
+  enabled: true
+  siteName: "Dora · XDPoS"
+  siteSubtitle: "XDPoS 2.0 PQ devnet"
+  # names keyed by withdrawal address = masternode address
+  validatorNamesYaml: "xdpos/config/validator-names.yaml"
+  showValidatorSummary: true
+  publicRpcUrl: "http://127.0.0.1:38102"
+
+beaconapi:
+  endpoints:
+    - name: "xdpos-n2"
+      url: "http://127.0.0.1:5052"
+  localCacheSize: 100
+
+# The adapter itself reads the XDC node; dora's execution client support is
+# optional. Point it at the same node to get EL client / tx views.
+executionapi:
+  endpoints:
+    - name: "xdc-n2"
+      url: "http://127.0.0.1:38102"
+  logBatchSize: 1000
+
+indexer:
+  # 10 slots (XDPoS rounds) per epoch: keep ~5 minutes in memory
+  inMemoryEpochs: 32
+  activityHistoryLength: 32
+  disableSynchronizer: false
+  syncEpochCooldown: 0
+  maxParallelValidatorSetRequests: 2
+
+#killSwitch:
+#  (the adapter serves SSZ and JSON)
+#  disableSSZRequests: false
+
+database:
+  engine: "sqlite"
+  sqlite:
+    file: "./xdpos-dora.sqlite"
+
+blockDb:
+  engine: "none"

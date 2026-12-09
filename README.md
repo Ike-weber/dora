@@ -1,5 +1,9 @@
 # Dora the Beaconchain Explorer
 
+> **XDPoS fork:** this fork adds `xdpos-beacon` (`cmd/xdpos-beacon`, `xdpos/`), an adapter that serves the
+> beacon API on top of an XDPoS 2.0 node so dora can explore XDC / XDPoS post-quantum devnets.
+> See [xdpos/README.md](xdpos/README.md).
+
 [![Badge](https://github.com/ethpandaops/dora/actions/workflows/build-master.yml/badge.svg)](https://github.com/ethpandaops/dora/actions?query=workflow%3A%22Build+master%22)
 [![Go Report Card](https://goreportcard.com/badge/github.com/ethpandaops/dora)](https://goreportcard.com/report/github.com/ethpandaops/dora)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/ethpandaops/dora?label=Latest%20Release)](https://github.com/ethpandaops/dora/releases/latest)
