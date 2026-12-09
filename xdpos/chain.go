@@ -326,6 +326,11 @@ func (c *Chain) Meta(ctx context.Context, number uint64) (*BlockMeta, error) {
 			if s, err := v1Signer(h); err == nil {
 				m.Proposer = s
 			}
+			// XDPoS_getV2BlockByNumber leaves ParentHash empty for V1 blocks;
+			// a zero parent root makes dora's backfill fail on young chains.
+			if m.ParentHash == (common.Hash{}) {
+				m.ParentHash = h.ParentHash
+			}
 		}
 		// V1 blocks are final once V2 runs, or a full epoch deep.
 		m.Committed = true
